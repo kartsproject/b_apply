@@ -118,7 +118,8 @@ input:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(23
 .preview{font-size:13px;background:#FFF6D9;color:#6B5200;border-radius:8px;padding:8px 12px;margin-bottom:16px;display:none}
 .closed-note{display:none;font-size:14px;background:#FDECEE;color:#8E1E29;border-radius:8px;padding:10px 12px;margin-bottom:16px}
 
-.done{display:none;text-align:center;padding:24px 6px}
+.done{display:none;text-align:center;padding:24px 0}
+.done .form{padding:30px 18px}
 .done .mark{width:64px;height:64px;border-radius:50%;background:var(--teal);margin:0 auto 16px;display:grid;place-items:center}
 .done h3{font-size:24px;font-weight:800;margin-bottom:8px}
 .done p{color:var(--muted);margin:0 0 4px}
@@ -127,11 +128,35 @@ input:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(23
 .done .sum dd{margin:0;font-weight:700}
 .link-btn{background:none;border:0;color:var(--teal);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:6px}
 
+/* ── 단계 ── */
+.stepbar{position:sticky;top:0;z-index:20;background:rgba(250,249,245,.96);backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+.stepbar .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+.st{background:none;border:0;font:inherit;padding:14px 2px 11px;color:var(--muted);font-weight:700;font-size:14.5px;border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap;cursor:pointer}
+.st b{font-family:var(--head);font-weight:800;font-size:12.5px;margin-right:5px;color:var(--line-strong)}
+.st.on{color:var(--ink);border-bottom-color:var(--coral)}
+.st.on b,.st.past b{color:var(--coral)}
+.st.past{color:var(--ink)}
+.step{display:none;animation:fade .25s ease}
+.step.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+body[data-step="2"] .hero,body[data-step="3"] .hero,body.is-done .hero{display:none}
+.step-lead{font-size:15.5px;margin:-6px 0 18px;color:var(--muted)}
+.step-lead b{color:var(--ink)}
+.cta{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+.cta .in{max-width:720px;margin:0 auto;padding:0 20px;display:flex;gap:8px}
+.cta .btn{padding:15px 18px;font-size:16.5px}
+.cta .prev{background:var(--paper);color:var(--ink);border:1.5px solid var(--line-strong);flex:0 0 96px}
+.cta .next{flex:1}
+.cta.hide{display:none}
+main{padding-bottom:96px}
+
 footer{margin-top:56px;padding:28px 0 48px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
 footer b{color:var(--ink)}
 
 @media (max-width:420px){
   .wrap{padding:0 16px}
+  .cta .in{padding:0 16px}
+  .st{font-size:13.5px}
   .two{grid-template-columns:1fr}
   .days-in{gap:6px}
   .day label b{font-size:17px}
@@ -162,14 +187,22 @@ footer b{color:var(--ink)}
   </div>
 </header>
 
-<main class="wrap">
+<nav class="stepbar" aria-label="진행 단계">
+  <div class="wrap">
+    <button class="st" type="button" data-go="1"><b>01</b>교육 안내</button>
+    <button class="st" type="button" data-go="2"><b>02</b>일정 선택</button>
+    <button class="st" type="button" data-go="3"><b>03</b>정보 입력</button>
+  </div>
+</nav>
 
-  <section id="guide">
+<main class="wrap">
+ <form id="surveyForm" novalidate>
+
+  <!-- 01 교육 안내 -->
+  <section class="step" data-step="1">
     <div class="sec-head"><span class="num">01</span><h2>교육 안내</h2></div>
     <p class="greet">2027년 1월 K예술영재 <strong>겨울캠프 및 공연 준비</strong>를 위해<br>
       무용분야 <strong>클라스 및 레퍼토리 과정</strong>을 추가 개설하고자 합니다.</p>
-    <p class="greet" style="margin-top:-10px">원활한 일정 조율을 위해 아래 교육 장소와 일정을 확인하신 후,<br>
-      <strong>실제 참여 가능한 모든 일정</strong>에 체크해 주시기 바랍니다.</p>
 
     <dl class="facts">
       <div><dt>내용</dt><dd>1월 공연 연계 작품 연습</dd></div>
@@ -183,7 +216,6 @@ footer b{color:var(--ink)}
     <div class="notes">
       <h3>기타사항</h3>
       <ul>
-        <li><b>응답기한:</b> 12월 11일(금) ~ 14일(월) 오전 10시까지</li>
         <li>숙식은 제공되지 않으며, 간식은 개별 준비해 주시기 바랍니다.</li>
         <li><b>실제 참여 가능한 일정</b>에 한하여 선택해 주시기 바랍니다.</li>
         <li>본 수요조사는 추가 멘토링 일정 조율을 위한 것으로, 미참여에 따른 별도 불이익은 없습니다.
@@ -192,14 +224,26 @@ footer b{color:var(--ink)}
     </div>
   </section>
 
-  <section id="reply">
-    <div class="sec-head"><span class="num">02</span><h2>참여 가능 일정 응답</h2></div>
+  <!-- 02 일정 선택 -->
+  <section class="step" data-step="2">
+    <div class="sec-head"><span class="num">02</span><h2>일정 선택</h2></div>
+    <p class="step-lead"><b>실제 참여 가능한 날짜</b>를 모두 눌러 주세요.<br>차수 전체가 가능하면 「모두 가능」을 누르면 됩니다.</p>
+    <div class="preview" id="previewNote">미리보기 모드입니다. 응답 저장 주소(SCRIPT_URL)가 아직 설정되지 않아 제출해도 저장되지 않습니다.</div>
+    <div class="closed-note" id="closedNote">응답기한(12/14(월) 오전 10시)이 지났습니다. 늦게 제출한 응답도 접수되지만, 일정 조율에 반영되지 않을 수 있습니다.</div>
+    <div class="field" id="f-dates" style="margin-bottom:0">
+      <div class="pick" id="pick"></div>
+      <div class="picked" id="pickedTxt">선택한 날짜가 없습니다.</div>
+      <label class="cant"><input type="checkbox" id="cant">
+        <span>참여 가능한 일정이 없습니다<small>위 날짜 중 어느 날도 참여하기 어려운 경우에만 선택해 주세요.</small></span></label>
+      <div class="err">참여 가능한 날짜를 하나 이상 고르거나, 「참여 가능한 일정이 없습니다」를 선택해 주세요.</div>
+    </div>
+  </section>
 
+  <!-- 03 정보 입력 -->
+  <section class="step" data-step="3">
+    <div class="sec-head"><span class="num">03</span><h2>정보 입력</h2></div>
+    <p class="step-lead" id="pickedSum"></p>
     <div class="form">
-      <div class="preview" id="previewNote">미리보기 모드입니다. 응답 저장 주소(SCRIPT_URL)가 아직 설정되지 않아 제출해도 저장되지 않습니다.</div>
-      <div class="closed-note" id="closedNote">응답기한(12/14(월) 오전 10시)이 지났습니다. 늦게 제출한 응답도 접수되지만, 일정 조율에 반영되지 않을 수 있습니다.</div>
-
-      <form id="surveyForm" novalidate>
         <div class="field" id="f-name">
           <label for="name">학생 이름<span class="req">*</span></label>
           <input type="text" id="name" autocomplete="name" maxlength="10" placeholder="띄어쓰기 없이 실명 입력">
@@ -226,21 +270,12 @@ footer b{color:var(--ink)}
         </div>
         <p class="hint" style="margin:-12px 0 22px">확정된 일정은 입력하신 연락처로 안내드립니다.</p>
 
-        <div class="field" id="f-dates">
-          <span class="lbl">참여 가능 일정<span class="req">*</span> <small>· 가능한 날짜를 모두 눌러 주세요</small></span>
-          <div class="pick" id="pick"></div>
-          <div class="picked" id="pickedTxt">선택한 날짜가 없습니다.</div>
-          <label class="cant"><input type="checkbox" id="cant">
-            <span>참여 가능한 일정이 없습니다<small>위 날짜 중 어느 날도 참여하기 어려운 경우에만 선택해 주세요.</small></span></label>
-          <div class="err">참여 가능한 날짜를 하나 이상 고르거나, 「참여 가능한 일정이 없습니다」를 선택해 주세요.</div>
-        </div>
-
         <div class="field">
           <label for="memo">남기실 말씀 <small>(선택)</small></label>
           <textarea id="memo" rows="3" maxlength="500" placeholder="예: 1월 4일은 오후만 가능합니다."></textarea>
         </div>
 
-        <div class="field" id="f-consent">
+        <div class="field" id="f-consent" style="margin-bottom:8px">
           <div class="consent">
             <b style="color:var(--ink)">개인정보 수집·이용 안내</b>
             <table>
@@ -252,18 +287,18 @@ footer b{color:var(--ink)}
           </div>
           <div class="err">개인정보 수집·이용에 동의해 주세요.</div>
         </div>
-
-        <button class="btn btn-coral submit" type="submit" id="submitBtn">응답 제출하기</button>
         <p class="hint" style="text-align:center">이미 응답했더라도 같은 이름·출생연도로 다시 제출하면 마지막 응답으로 바뀝니다.</p>
-      </form>
+    </div>
+  </section>
+ </form>
 
-      <div class="done" id="done" aria-live="polite">
-        <div class="mark"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-        <h3>응답이 접수되었습니다</h3>
-        <p id="doneMsg">확정된 일정은 입력하신 연락처로 안내드리겠습니다.</p>
-        <dl class="sum" id="doneSum"></dl>
-        <div><button type="button" class="link-btn" id="againBtn">응답 수정하기</button></div>
-      </div>
+  <section class="done" id="done" aria-live="polite">
+    <div class="form">
+      <div class="mark"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h3>응답이 접수되었습니다</h3>
+      <p id="doneMsg">확정된 일정은 입력하신 연락처로 안내드리겠습니다.</p>
+      <dl class="sum" id="doneSum"></dl>
+      <div><button type="button" class="link-btn" id="againBtn">응답 수정하기</button></div>
     </div>
   </section>
 </main>
@@ -274,6 +309,11 @@ footer b{color:var(--ink)}
     문의 사항은 <a href="mailto:kgifted2026@naver.com">kgifted2026@naver.com</a> 메일로 남겨 주세요.
   </div>
 </footer>
+
+<div class="cta" id="cta"><div class="in">
+  <button class="btn prev" type="button" id="prevBtn">이전</button>
+  <button class="btn btn-coral next" type="button" id="nextBtn">다음</button>
+</div></div>
 
 <script>
 /* ================== 설정 ================== */
@@ -354,24 +394,31 @@ if (!CONFIG.SCRIPT_URL) $('#previewNote').style.display='block';
 ['name','birth','phone','pphone'].forEach(id=>$('#'+id).addEventListener('input',()=>$('#f-'+id).classList.remove('invalid')));
 $('#consent').addEventListener('change',()=>$('#f-consent').classList.remove('invalid'));
 const PHONE = /^01[016789]-?\d{3,4}-?\d{4}$/;
-function validate(){
+function validate(n){
   let first = null;
   const bad = id => { $('#'+id).classList.add('invalid'); first = first || $('#'+id); };
-  if (norm($('#name').value).length < 2) bad('f-name');
-  const by = +$('#birth').value; if (!by || by<2005 || by>2020) bad('f-birth');
-  if ($('#phone').value && !PHONE.test($('#phone').value)) bad('f-phone');
-  if (!PHONE.test($('#pphone').value)) bad('f-pphone');
-  if (!$('#cant').checked && !boxes().some(b=>b.checked)) bad('f-dates');
-  if (!$('#consent').checked) bad('f-consent');
+  if (n===2 && !$('#cant').checked && !boxes().some(b=>b.checked)) bad('f-dates');
+  if (n===3){
+    if (norm($('#name').value).length < 2) bad('f-name');
+    const by = +$('#birth').value; if (!by || by<2005 || by>2020) bad('f-birth');
+    if ($('#phone').value && !PHONE.test($('#phone').value)) bad('f-phone');
+    if (!PHONE.test($('#pphone').value)) bad('f-pphone');
+    if (!$('#consent').checked) bad('f-consent');
+  }
   if (first) first.scrollIntoView({block:'center', behavior:'smooth'});
   return !first;
 }
+const pickedText = () => {
+  if ($('#cant').checked) return '<b>참여 가능한 일정 없음</b>으로 응답합니다.';
+  const on = DATES.filter(x=>$('#d'+x.id).checked);
+  return `선택한 일정 <b>${on.length}일</b> · ${on.map(x=>`${x.d}(${x.w})`).join(', ')}`;
+};
 
 /* ── 제출 ── */
-$('#surveyForm').addEventListener('submit', async e=>{
-  e.preventDefault();
+async function submitSurvey(){
   if (CONFIG.CLOSE_AFTER_DEADLINE && isClosed()){ alert('응답기한이 지났습니다. kgifted2026@naver.com 메일로 문의해 주세요.'); return; }
-  if (!validate()) return;
+  if (!validate(2)){ setStep(2); return; }
+  if (!validate(3)) return;
   const payload = {
     name: norm($('#name').value), birth: $('#birth').value,
     phone: $('#phone').value, pphone: $('#pphone').value,
@@ -379,7 +426,7 @@ $('#surveyForm').addEventListener('submit', async e=>{
     cant: $('#cant').checked, memo: $('#memo').value.trim(),
     consent: 'Y', ua: navigator.userAgent.slice(0,120),
   };
-  const btn = $('#submitBtn'); btn.disabled = true; btn.textContent = '보내는 중…';
+  const btn = $('#nextBtn'); btn.disabled = true; btn.textContent = '보내는 중…';
   try{
     let res = { ok:true, preview:true };
     if (CONFIG.SCRIPT_URL){
@@ -391,13 +438,15 @@ $('#surveyForm').addEventListener('submit', async e=>{
   }catch(err){
     alert('제출 중 문제가 발생했습니다. 잠시 후 다시 시도해 주세요.\n(' + err.message + ')');
   }finally{
-    btn.disabled = false; btn.textContent = '응답 제출하기';
+    btn.disabled = false; if (!document.body.classList.contains('is-done')) setStep(step, true);
   }
-});
+}
+$('#surveyForm').addEventListener('submit', e=>{ e.preventDefault(); if (step<3) go(step+1); else submitSurvey(); });
 
+const esc = t => String(t).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function showDone(p, res){
   const picked = DATES.filter(x=>p.dates.includes(x.id));
-  let sum = `<dt>이름</dt><dd>${p.name}</dd>`;
+  let sum = `<dt>이름</dt><dd>${esc(p.name)}</dd>`;
   if (p.cant) sum += `<dt>참여 가능</dt><dd>가능한 일정 없음</dd>`;
   else ROUNDS.forEach(n=>{ const r = picked.filter(x=>x.round===n);
     sum += `<dt>${n}차</dt><dd>${r.length ? r.map(x=>`${x.d}(${x.w})`).join(', ') : '–'}</dd>`; });
@@ -406,9 +455,39 @@ function showDone(p, res){
   $('#doneSum').innerHTML = sum;
   $('#doneMsg').textContent = p.cant ? '응답해 주셔서 감사합니다.' : '확정된 일정은 입력하신 연락처로 안내드리겠습니다.';
   $('#surveyForm').style.display='none'; $('#done').style.display='block';
-  $('#reply').scrollIntoView({block:'start'});
+  document.body.classList.add('is-done'); $('#cta').classList.add('hide'); $('.stepbar').style.display='none';
+  window.scrollTo(0,0);
 }
-$('#againBtn').addEventListener('click',()=>{ $('#done').style.display='none'; $('#surveyForm').style.display='block'; });
+$('#againBtn').addEventListener('click',()=>{
+  $('#done').style.display='none'; $('#surveyForm').style.display='block';
+  document.body.classList.remove('is-done'); $('.stepbar').style.display=''; setStep(2);
+});
+
+/* ── 단계 이동 ── */
+let step = 1;
+const LABEL = {1:'다음 · 일정 선택', 2:'다음 · 정보 입력', 3:'응답 제출하기'};
+function setStep(n, keepScroll){
+  step = Math.min(3, Math.max(1, n));
+  document.body.dataset.step = step;
+  document.querySelectorAll('.step').forEach(el=>el.classList.toggle('active', +el.dataset.step===step));
+  document.querySelectorAll('.st').forEach(el=>{ const g=+el.dataset.go; el.classList.toggle('on', g===step); el.classList.toggle('past', g<step); el.setAttribute('aria-current', g===step?'step':'false'); });
+  $('#prevBtn').hidden = step===1;
+  $('#nextBtn').textContent = LABEL[step];
+  if (step===3) $('#pickedSum').innerHTML = pickedText() + ' <a href="#" id="editDates">고치기</a>';
+  if (!keepScroll) window.scrollTo(0,0);
+  if (location.hash !== '#step'+step) history.replaceState(null,'','#step'+step);
+}
+function go(n){
+  if (n > step && !validate(step)) return;
+  if (n === 3 && !validate(2)){ setStep(2); return; }
+  if (n !== step){ history.pushState(null,'','#step'+n); setStep(n); }
+}
+$('#nextBtn').addEventListener('click', ()=>{ step<3 ? go(step+1) : submitSurvey(); });
+$('#prevBtn').addEventListener('click', ()=>go(step-1));
+document.querySelectorAll('.st').forEach(el=>el.addEventListener('click',()=>go(+el.dataset.go)));
+document.addEventListener('click', e=>{ if (e.target.id==='editDates'){ e.preventDefault(); go(2); } });
+window.addEventListener('popstate', ()=>{ const m=location.hash.match(/step(\d)/); setStep(m?+m[1]:1); });
+setStep(1);
 refreshPick();
 </script>
 </body>
