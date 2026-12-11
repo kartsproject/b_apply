@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>무용분야 심화 멘토링(추가) 수요조사</title>
+<meta name="description" content="K예술영재 무용분야 심화 멘토링(추가) 참여 가능 일정 수요조사">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+@font-face{font-family:'Paperlogy';src:url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-4Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Paperlogy';src:url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-6SemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Paperlogy';src:url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-8ExtraBold.woff2') format('woff2');font-weight:800;font-display:swap}
+
+:root{
+  --teal:#176C86; --teal-deep:#1C6077; --teal-ink:#0F4252;
+  --ivory:#FAF9F5; --paper:#FFFFFF; --ink:#212326; --muted:#5F6368;
+  --coral:#E84958; --apricot:#FFB098; --apricot-soft:#FFE9E0;
+  --line:rgba(33,35,38,.12); --line-strong:rgba(33,35,38,.22);
+  --teal-soft:#E6F0F3;
+  --radius:14px;
+  --head:'Paperlogy','Pretendard Variable',Pretendard,sans-serif;
+  --body:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65;word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--teal)}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--head);margin:0;line-height:1.25;letter-spacing:-.01em}
+
+/* ── Hero ── */
+.hero{position:relative;background:var(--teal-deep);color:#fff;overflow:hidden;padding:56px 0 44px}
+.hero svg.ribbon{position:absolute;right:-120px;top:-40px;width:520px;height:auto;opacity:.9;pointer-events:none}
+.hero .wrap{position:relative}
+.eyebrow{font-family:var(--head);font-weight:600;font-size:13px;letter-spacing:.14em;color:var(--apricot)}
+.hero h1{font-weight:800;font-size:clamp(34px,8.6vw,54px);margin:14px 0 14px}
+.hero h1 span{display:block}
+.hero h1 em{font-style:normal;color:var(--apricot)}
+.hero .lead{font-size:17px;color:rgba(255,255,255,.86);margin:0 0 26px}
+.deadline{display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px;background:#fff;color:var(--ink);border-radius:999px;padding:8px 8px 8px 16px;font-weight:600;font-size:15px}
+.deadline b{color:var(--coral)}
+.deadline .dday{background:var(--coral);color:#fff;border-radius:999px;padding:4px 12px;font-family:var(--head);font-weight:800;font-size:14px;letter-spacing:.02em}
+.deadline.closed .dday{background:var(--muted)}
+
+/* ── Sections ── */
+section{padding:44px 0 8px}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:18px}
+.sec-head .num{font-family:var(--head);font-weight:800;color:var(--coral);font-size:15px}
+.sec-head h2{font-weight:800;font-size:26px}
+.greet{font-size:16.5px;margin:0 0 22px}
+.greet strong{background:linear-gradient(transparent 60%,var(--apricot-soft) 60%)}
+.facts{display:grid;grid-template-columns:1fr;gap:10px;margin:0 0 26px;padding:0}
+.facts div{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:baseline}
+.facts dt{font-size:13.5px;color:var(--muted);font-weight:700}
+.facts dd{margin:0;font-weight:700;font-size:16px;line-height:1.5}
+.facts dd small{display:block;font-weight:500;color:var(--muted);font-size:13.5px;margin-top:2px}
+h3.sub{font-size:18px;font-weight:800;margin:0 0 12px}
+.rounds{display:grid;gap:10px;margin-bottom:26px}
+.round{display:grid;grid-template-columns:76px 1fr;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.round .no{background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--head);font-weight:800;font-size:22px}
+.round .days{display:flex;flex-wrap:wrap;gap:6px;padding:12px 14px}
+.round .days span{background:var(--teal-soft);color:var(--teal-ink);border-radius:8px;padding:4px 10px;font-weight:700;font-size:15px;white-space:nowrap}
+.round .days span.we{background:var(--apricot-soft);color:#8E3A1F}
+.notes{margin:0;padding:18px;background:var(--apricot-soft);border-radius:var(--radius)}
+.notes h3{font-size:16px;font-weight:800;margin:0 0 8px}
+.notes ul{list-style:none;margin:0;padding:0}
+.notes li{position:relative;padding-left:22px;font-size:15px;margin:6px 0}
+.notes li::before{content:"";position:absolute;left:4px;top:.68em;width:7px;height:7px;border-radius:50%;background:var(--coral)}
+
+/* ── Form ── */
+.form{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px 18px}
+.field{margin-bottom:22px}
+.field>label,.field>.lbl{display:block;font-weight:700;margin-bottom:8px}
+.lbl small,.field>label small{font-weight:500;color:var(--muted)}
+.req{color:var(--coral);margin-left:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+input[type=text],input[type=tel],input[type=number],textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid var(--line-strong);border-radius:10px;padding:12px 14px;outline:none}
+input:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(23,108,134,.15)}
+.hint{font-size:13.5px;color:var(--muted);margin:8px 0 0}
+.err{color:var(--coral);font-size:13.5px;margin-top:6px;display:none}
+.field.invalid .err{display:block}
+.field.invalid input[type=text],.field.invalid input[type=tel],.field.invalid input[type=number]{border-color:var(--coral)}
+.field.invalid .pick{border-color:var(--coral)}
+
+.pick{border:1.5px solid var(--line);border-radius:12px;padding:4px 14px}
+.pr{padding:12px 0;border-bottom:1px solid var(--line)}
+.pr:last-child{border-bottom:0}
+.pr-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.pr-h b{font-family:var(--head);font-weight:800;font-size:17px}
+.pr-all{font:inherit;font-size:13.5px;font-weight:700;color:var(--teal);background:var(--teal-soft);border:0;border-radius:999px;padding:5px 12px;cursor:pointer;white-space:nowrap}
+.pr-all[aria-pressed=true]{background:var(--teal);color:#fff}
+.days-in{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.day input{position:absolute;opacity:0;pointer-events:none}
+.day label{display:flex;flex-direction:column;align-items:center;justify-content:center;border:1.5px solid var(--line-strong);border-radius:12px;padding:10px 4px;cursor:pointer;line-height:1.25;user-select:none;-webkit-tap-highlight-color:transparent}
+.day label b{font-family:var(--head);font-weight:800;font-size:19px}
+.day label small{font-size:13px;font-weight:600;color:var(--muted)}
+.day label small.we{color:var(--coral)}
+.day input:checked+label{background:var(--teal);border-color:var(--teal);color:#fff}
+.day input:checked+label small{color:rgba(255,255,255,.85)}
+.day input:focus-visible+label{box-shadow:0 0 0 3px rgba(23,108,134,.3)}
+.day input:disabled+label{opacity:.4;cursor:not-allowed}
+.picked{font-size:14px;color:var(--muted);margin-top:10px}
+.picked b{color:var(--teal-ink)}
+.cant{margin-top:12px;display:flex;align-items:flex-start;gap:10px;font-weight:700;font-size:15px;cursor:pointer;background:var(--ivory);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.cant input,.chk input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--teal);flex:none}
+.cant small{display:block;font-weight:500;color:var(--muted);font-size:13.5px}
+
+.consent{background:var(--ivory);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px;color:var(--muted)}
+.consent table{font-size:13.5px;margin:6px 0 12px;border-collapse:collapse}
+.consent th,.consent td{text-align:left;padding:4px 0;vertical-align:top}
+.consent th{color:var(--ink);font-weight:700;width:76px}
+.chk{display:flex;align-items:flex-start;gap:10px;font-weight:700;color:var(--ink);font-size:15px;cursor:pointer}
+.btn{font:inherit;font-weight:700;font-size:16px;border:0;border-radius:10px;padding:12px 18px;cursor:pointer;white-space:nowrap}
+.btn-coral{background:var(--coral);color:#fff}
+.btn-coral:hover{filter:brightness(.94)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.submit{width:100%;padding:16px;font-size:17px}
+.preview{font-size:13px;background:#FFF6D9;color:#6B5200;border-radius:8px;padding:8px 12px;margin-bottom:16px;display:none}
+.closed-note{display:none;font-size:14px;background:#FDECEE;color:#8E1E29;border-radius:8px;padding:10px 12px;margin-bottom:16px}
+
+.done{display:none;text-align:center;padding:24px 6px}
+.done .mark{width:64px;height:64px;border-radius:50%;background:var(--teal);margin:0 auto 16px;display:grid;place-items:center}
+.done h3{font-size:24px;font-weight:800;margin-bottom:8px}
+.done p{color:var(--muted);margin:0 0 4px}
+.done .sum{display:inline-grid;grid-template-columns:auto auto;gap:6px 14px;text-align:left;margin:18px 0;background:var(--teal-soft);border-radius:12px;padding:14px 18px;font-size:15px}
+.done .sum dt{color:var(--muted);font-weight:600}
+.done .sum dd{margin:0;font-weight:700}
+.link-btn{background:none;border:0;color:var(--teal);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:6px}
+
+footer{margin-top:56px;padding:28px 0 48px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+footer b{color:var(--ink)}
+
+@media (max-width:420px){
+  .wrap{padding:0 16px}
+  .two{grid-template-columns:1fr}
+  .days-in{gap:6px}
+  .day label b{font-size:17px}
+}
+@media (min-width:721px){
+  .hero{padding:80px 0 60px}
+  .hero svg.ribbon{right:-40px;width:620px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="ribbon" viewBox="0 0 520 420" fill="none" aria-hidden="true">
+    <path d="M40 360C140 250 210 330 300 220S430 40 510 70" stroke="#FFB098" stroke-width="2" opacity=".75"/>
+    <path d="M10 330C130 230 200 300 290 190S420 10 520 40" stroke="#FFB098" stroke-width="1" opacity=".45"/>
+    <path d="M70 400C170 290 240 360 320 260S450 90 520 110" stroke="#fff" stroke-width="1" opacity=".25"/>
+    <circle cx="300" cy="220" r="5" fill="#E84958"/>
+  </svg>
+  <div class="wrap">
+    <div class="eyebrow">K예술영재 · 무용분야</div>
+    <h1><span>심화 멘토링(추가)</span><span><em>수요조사</em></span></h1>
+    <p class="lead">1월 겨울캠프와 공연 준비를 위한<br>추가 과정, 참여 가능한 날짜를 알려 주세요.</p>
+    <div class="deadline" id="deadline">
+      <span>응답기한 <b>12. 14.(월) 오전 10시</b></span>
+      <span class="dday" id="dday">D-3</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="guide">
+    <div class="sec-head"><span class="num">01</span><h2>교육 안내</h2></div>
+    <p class="greet">2027년 1월 K예술영재 <strong>겨울캠프 및 공연 준비</strong>를 위해<br>
+      무용분야 <strong>클라스 및 레퍼토리 과정</strong>을 추가 개설하고자 합니다.</p>
+    <p class="greet" style="margin-top:-10px">원활한 일정 조율을 위해 아래 교육 장소와 일정을 확인하신 후,<br>
+      <strong>실제 참여 가능한 모든 일정</strong>에 체크해 주시기 바랍니다.</p>
+
+    <dl class="facts">
+      <div><dt>내용</dt><dd>1월 공연 연계 작품 연습</dd></div>
+      <div><dt>장소</dt><dd>한국예술영재교육원 세종캠퍼스<small>한솔동 복합커뮤니티센터</small></dd></div>
+      <div><dt>시간</dt><dd>10:00 ~ 17:00<small>예정이며, 바뀔 수 있습니다.</small></dd></div>
+    </dl>
+
+    <h3 class="sub">교육 일정</h3>
+    <div class="rounds" id="rounds"></div>
+
+    <div class="notes">
+      <h3>기타사항</h3>
+      <ul>
+        <li><b>응답기한:</b> 12월 11일(금) ~ 14일(월) 오전 10시까지</li>
+        <li>숙식은 제공되지 않으며, 간식은 개별 준비해 주시기 바랍니다.</li>
+        <li><b>실제 참여 가능한 일정</b>에 한하여 선택해 주시기 바랍니다.</li>
+        <li>본 수요조사는 추가 멘토링 일정 조율을 위한 것으로, 미참여에 따른 별도 불이익은 없습니다.
+          다만, 공연과 연계된 과정인 만큼 원활한 공연 준비를 위해 가급적 참여할 수 있도록 협조 부탁드립니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="reply">
+    <div class="sec-head"><span class="num">02</span><h2>참여 가능 일정 응답</h2></div>
+
+    <div class="form">
+      <div class="preview" id="previewNote">미리보기 모드입니다. 응답 저장 주소(SCRIPT_URL)가 아직 설정되지 않아 제출해도 저장되지 않습니다.</div>
+      <div class="closed-note" id="closedNote">응답기한(12/14(월) 오전 10시)이 지났습니다. 늦게 제출한 응답도 접수되지만, 일정 조율에 반영되지 않을 수 있습니다.</div>
+
+      <form id="surveyForm" novalidate>
+        <div class="field" id="f-name">
+          <label for="name">학생 이름<span class="req">*</span></label>
+          <input type="text" id="name" autocomplete="name" maxlength="10" placeholder="띄어쓰기 없이 실명 입력">
+          <div class="err">이름을 입력해 주세요.</div>
+        </div>
+
+        <div class="field" id="f-birth">
+          <label for="birth">출생연도<span class="req">*</span></label>
+          <input type="number" id="birth" inputmode="numeric" min="2005" max="2020" placeholder="예: 2013">
+          <div class="err">출생연도를 4자리 숫자로 입력해 주세요. (예: 2013)</div>
+        </div>
+
+        <div class="two">
+          <div class="field" id="f-phone">
+            <label for="phone">학생 연락처 <small>(선택)</small></label>
+            <input type="tel" id="phone" inputmode="numeric" autocomplete="off" maxlength="13" placeholder="010-0000-0000">
+            <div class="err">휴대전화 번호를 정확히 입력해 주세요.</div>
+          </div>
+          <div class="field" id="f-pphone">
+            <label for="pphone">보호자 연락처<span class="req">*</span></label>
+            <input type="tel" id="pphone" inputmode="numeric" autocomplete="off" maxlength="13" placeholder="010-0000-0000">
+            <div class="err">휴대전화 번호를 정확히 입력해 주세요.</div>
+          </div>
+        </div>
+        <p class="hint" style="margin:-12px 0 22px">확정된 일정은 입력하신 연락처로 안내드립니다.</p>
+
+        <div class="field" id="f-dates">
+          <span class="lbl">참여 가능 일정<span class="req">*</span> <small>· 가능한 날짜를 모두 눌러 주세요</small></span>
+          <div class="pick" id="pick"></div>
+          <div class="picked" id="pickedTxt">선택한 날짜가 없습니다.</div>
+          <label class="cant"><input type="checkbox" id="cant">
+            <span>참여 가능한 일정이 없습니다<small>위 날짜 중 어느 날도 참여하기 어려운 경우에만 선택해 주세요.</small></span></label>
+          <div class="err">참여 가능한 날짜를 하나 이상 고르거나, 「참여 가능한 일정이 없습니다」를 선택해 주세요.</div>
+        </div>
+
+        <div class="field">
+          <label for="memo">남기실 말씀 <small>(선택)</small></label>
+          <textarea id="memo" rows="3" maxlength="500" placeholder="예: 1월 4일은 오후만 가능합니다."></textarea>
+        </div>
+
+        <div class="field" id="f-consent">
+          <div class="consent">
+            <b style="color:var(--ink)">개인정보 수집·이용 안내</b>
+            <table>
+              <tr><th>수집 항목</th><td>학생 이름, 출생연도, 학생·보호자 연락처, 참여 가능 일정</td></tr>
+              <tr><th>이용 목적</th><td>추가 멘토링 일정 조율 및 확정 일정 안내</td></tr>
+              <tr><th>보유 기간</th><td>추가 멘토링 운영 종료 시까지 보관 후 파기</td></tr>
+            </table>
+            <label class="chk"><input type="checkbox" id="consent"> 위 내용에 동의합니다. (학생 및 보호자)</label>
+          </div>
+          <div class="err">개인정보 수집·이용에 동의해 주세요.</div>
+        </div>
+
+        <button class="btn btn-coral submit" type="submit" id="submitBtn">응답 제출하기</button>
+        <p class="hint" style="text-align:center">이미 응답했더라도 같은 이름·출생연도로 다시 제출하면 마지막 응답으로 바뀝니다.</p>
+      </form>
+
+      <div class="done" id="done" aria-live="polite">
+        <div class="mark"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h3>응답이 접수되었습니다</h3>
+        <p id="doneMsg">확정된 일정은 입력하신 연락처로 안내드리겠습니다.</p>
+        <dl class="sum" id="doneSum"></dl>
+        <div><button type="button" class="link-btn" id="againBtn">응답 수정하기</button></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>한국예술영재교육연구원</b> · K예술영재 프로젝트<br>
+    문의 사항은 <a href="mailto:kgifted2026@naver.com">kgifted2026@naver.com</a> 메일로 남겨 주세요.
+  </div>
+</footer>
+
+<script>
+/* ================== 설정 ================== */
+const CONFIG = {
+  // Apps Script 웹앱 배포 후 받은 주소(.../exec)를 넣으세요. 비워 두면 미리보기 모드로 동작합니다.
+  SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbxCiqprCkBVQE2Lh10c_Tbw9z8HtGPkiIS64r_qcG8yA-13tapuJoMbcGZnGloeJ5tm/exec',
+  DEADLINE: '2026-12-14T10:00:00+09:00',
+  CLOSE_AFTER_DEADLINE: false,   // true로 바꾸면 응답기한 이후 제출을 막습니다.
+};
+
+/* 교육 일정 — Code.gs의 DATES와 같게 유지 */
+const DATES = [
+  { id:'0102', round:1, d:'1/2',  w:'토' }, { id:'0103', round:1, d:'1/3',  w:'일' },
+  { id:'0104', round:1, d:'1/4',  w:'월' }, { id:'0105', round:1, d:'1/5',  w:'화' },
+  { id:'0114', round:2, d:'1/14', w:'목' }, { id:'0115', round:2, d:'1/15', w:'금' },
+  { id:'0116', round:2, d:'1/16', w:'토' },
+  { id:'0117', round:3, d:'1/17', w:'일' }, { id:'0118', round:3, d:'1/18', w:'월' },
+  { id:'0119', round:3, d:'1/19', w:'화' },
+];
+const ROUNDS = [1,2,3];
+const isWE = w => w==='토' || w==='일';
+
+const $ = s => document.querySelector(s);
+const norm = s => (s||'').replace(/\s+/g,'').trim();
+
+/* ── 안내: 차수별 날짜 ── */
+$('#rounds').innerHTML = ROUNDS.map(n => `<div class="round"><div class="no">${n}차</div><div class="days">${
+  DATES.filter(x=>x.round===n).map(x=>`<span class="${isWE(x.w)?'we':''}">${x.d}(${x.w})</span>`).join('')}</div></div>`).join('');
+
+/* ── 응답: 날짜 고르기 ── */
+$('#pick').innerHTML = ROUNDS.map(n => `<div class="pr" data-r="${n}">
+  <div class="pr-h"><b>${n}차</b><button type="button" class="pr-all" data-all="${n}" aria-pressed="false">${n}차 모두 가능</button></div>
+  <div class="days-in">${DATES.filter(x=>x.round===n).map(x=>`<div class="day"><input type="checkbox" id="d${x.id}" value="${x.id}">
+    <label for="d${x.id}"><b>${x.d}</b><small class="${isWE(x.w)?'we':''}">${x.w}요일</small></label></div>`).join('')}</div></div>`).join('');
+
+const boxes = () => [...document.querySelectorAll('#pick input[type=checkbox]')];
+function refreshPick(){
+  const on = boxes().filter(b=>b.checked).map(b=>DATES.find(x=>x.id===b.value));
+  ROUNDS.forEach(n=>{
+    const rb = boxes().filter(b=>DATES.find(x=>x.id===b.value).round===n);
+    $(`[data-all="${n}"]`).setAttribute('aria-pressed', rb.every(b=>b.checked));
+  });
+  $('#pickedTxt').innerHTML = $('#cant').checked ? '<b>참여 가능한 일정 없음</b>으로 응답합니다.'
+    : on.length ? `<b>${on.length}일</b> 선택 · ${on.map(x=>`${x.d}(${x.w})`).join(', ')}` : '선택한 날짜가 없습니다.';
+  $('#f-dates').classList.remove('invalid');
+}
+$('#pick').addEventListener('change', refreshPick);
+$('#pick').addEventListener('click', e=>{
+  const b = e.target.closest('[data-all]'); if (!b || $('#cant').checked) return;
+  const n = +b.dataset.all, rb = boxes().filter(x=>DATES.find(d=>d.id===x.value).round===n);
+  const all = rb.every(x=>x.checked); rb.forEach(x=>x.checked = !all); refreshPick();
+});
+$('#cant').addEventListener('change', ()=>{
+  const c = $('#cant').checked;
+  boxes().forEach(b=>{ if (c) b.checked = false; b.disabled = c; });
+  document.querySelectorAll('.pr-all').forEach(b=>b.disabled = c);
+  refreshPick();
+});
+
+/* ── 마감 표시 ── */
+const deadline = new Date(CONFIG.DEADLINE);
+const isClosed = () => Date.now() > deadline.getTime();
+function updateDday(){
+  const el = $('#dday'), diff = deadline - Date.now();
+  if (diff <= 0){ el.textContent='마감'; $('#deadline').classList.add('closed'); $('#closedNote').style.display='block'; return; }
+  const kst = t => Math.floor((t + 9*3600000) / 86400000);
+  const dd = kst(deadline.getTime()) - kst(Date.now());
+  el.textContent = dd>=1 ? `D-${dd}` : `오늘 마감 · ${Math.floor(diff/3600000)}시간 ${Math.floor(diff%3600000/60000)}분 남음`;
+}
+updateDday(); setInterval(updateDday, 30000);
+if (!CONFIG.SCRIPT_URL) $('#previewNote').style.display='block';
+
+/* ── 입력 다듬기·검사 ── */
+['#phone','#pphone'].forEach(sel=>$(sel).addEventListener('input', e=>{
+  const d = e.target.value.replace(/\D/g,'').slice(0,11);
+  e.target.value = d.length<4 ? d : d.length<8 ? d.slice(0,3)+'-'+d.slice(3) : d.slice(0,3)+'-'+d.slice(3,d.length-4)+'-'+d.slice(-4);
+}));
+['name','birth','phone','pphone'].forEach(id=>$('#'+id).addEventListener('input',()=>$('#f-'+id).classList.remove('invalid')));
+$('#consent').addEventListener('change',()=>$('#f-consent').classList.remove('invalid'));
+const PHONE = /^01[016789]-?\d{3,4}-?\d{4}$/;
+function validate(){
+  let first = null;
+  const bad = id => { $('#'+id).classList.add('invalid'); first = first || $('#'+id); };
+  if (norm($('#name').value).length < 2) bad('f-name');
+  const by = +$('#birth').value; if (!by || by<2005 || by>2020) bad('f-birth');
+  if ($('#phone').value && !PHONE.test($('#phone').value)) bad('f-phone');
+  if (!PHONE.test($('#pphone').value)) bad('f-pphone');
+  if (!$('#cant').checked && !boxes().some(b=>b.checked)) bad('f-dates');
+  if (!$('#consent').checked) bad('f-consent');
+  if (first) first.scrollIntoView({block:'center', behavior:'smooth'});
+  return !first;
+}
+
+/* ── 제출 ── */
+$('#surveyForm').addEventListener('submit', async e=>{
+  e.preventDefault();
+  if (CONFIG.CLOSE_AFTER_DEADLINE && isClosed()){ alert('응답기한이 지났습니다. kgifted2026@naver.com 메일로 문의해 주세요.'); return; }
+  if (!validate()) return;
+  const payload = {
+    name: norm($('#name').value), birth: $('#birth').value,
+    phone: $('#phone').value, pphone: $('#pphone').value,
+    dates: boxes().filter(b=>b.checked).map(b=>b.value),
+    cant: $('#cant').checked, memo: $('#memo').value.trim(),
+    consent: 'Y', ua: navigator.userAgent.slice(0,120),
+  };
+  const btn = $('#submitBtn'); btn.disabled = true; btn.textContent = '보내는 중…';
+  try{
+    let res = { ok:true, preview:true };
+    if (CONFIG.SCRIPT_URL){
+      const r = await fetch(CONFIG.SCRIPT_URL, { method:'POST', body: JSON.stringify(payload) });
+      res = await r.json();
+    }
+    if (!res.ok) throw new Error(res.error || '저장하지 못했습니다.');
+    showDone(payload, res);
+  }catch(err){
+    alert('제출 중 문제가 발생했습니다. 잠시 후 다시 시도해 주세요.\n(' + err.message + ')');
+  }finally{
+    btn.disabled = false; btn.textContent = '응답 제출하기';
+  }
+});
+
+function showDone(p, res){
+  const picked = DATES.filter(x=>p.dates.includes(x.id));
+  let sum = `<dt>이름</dt><dd>${p.name}</dd>`;
+  if (p.cant) sum += `<dt>참여 가능</dt><dd>가능한 일정 없음</dd>`;
+  else ROUNDS.forEach(n=>{ const r = picked.filter(x=>x.round===n);
+    sum += `<dt>${n}차</dt><dd>${r.length ? r.map(x=>`${x.d}(${x.w})`).join(', ') : '–'}</dd>`; });
+  if (res.updated) sum += `<dt>처리</dt><dd>기존 응답 변경</dd>`;
+  if (res.preview) sum += `<dt>참고</dt><dd>미리보기(저장 안 됨)</dd>`;
+  $('#doneSum').innerHTML = sum;
+  $('#doneMsg').textContent = p.cant ? '응답해 주셔서 감사합니다.' : '확정된 일정은 입력하신 연락처로 안내드리겠습니다.';
+  $('#surveyForm').style.display='none'; $('#done').style.display='block';
+  $('#reply').scrollIntoView({block:'start'});
+}
+$('#againBtn').addEventListener('click',()=>{ $('#done').style.display='none'; $('#surveyForm').style.display='block'; });
+refreshPick();
+</script>
+</body>
+</html>
