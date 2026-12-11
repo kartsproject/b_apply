@@ -92,6 +92,28 @@ button.cd[aria-pressed=true] span{color:#fff}
 .gate .btn{width:100%;padding:13px}
 .err{color:var(--coral);font-size:14px;min-height:20px;margin-top:8px}
 #app{display:none}
+.prog{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:16px 16px 14px;margin-bottom:8px}
+.prog-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.prog-h b{font-family:var(--head);font-weight:800;font-size:30px;color:var(--teal-ink)}
+.prog-h b i{font-style:normal;font-size:16px;color:var(--muted);margin-left:2px}
+.prog-h b em{font-style:normal;font-size:18px;color:var(--muted)}
+.prog-h span{font-weight:800;font-size:18px;color:var(--teal)}
+.prog-bar{height:12px;border-radius:999px;background:#EDEBE5;overflow:hidden;margin:10px 0 8px}
+.prog-bar i{display:block;height:100%;background:var(--teal);border-radius:999px;transition:width .4s}
+.prog small{font-size:13.5px;color:var(--muted)}
+.prog small b{color:var(--coral)}
+.stat.no b{color:#B3261E}
+.miss{display:grid;gap:6px}
+.mi{background:#FFF8F2;border:1px solid #F3D9C8;border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.mi b{font-weight:800;font-size:16px}
+.mi b small{font-weight:600;color:var(--muted);font-size:13px;margin-left:6px}
+.mi .tel{font-size:14px;color:var(--muted)}
+.mi .tel a{color:var(--teal);font-weight:700;text-decoration:none}
+.sec-h{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.sec-h h2{margin:0}
+.btn-s{font:inherit;font-size:13.5px;font-weight:700;border:1.5px solid var(--line-strong);background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;color:var(--ink)}
+.allok{background:#EAF5EE;color:#1E6B3A;border-radius:12px;padding:14px;text-align:center;font-weight:700}
+.tag-x{display:inline-block;font-size:12px;font-weight:700;color:#8A5A00;background:#FFF1CC;border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:2px}
 @media (max-width:420px){.wrap{padding:0 16px}.stat b{font-size:24px}}
 </style>
 </head>
@@ -121,11 +143,21 @@ button.cd[aria-pressed=true] span{color:#fff}
 
   <main id="app">
     <section>
+      <div class="prog" id="prog">
+        <div class="prog-h"><b id="pNum">0</b><span id="pRate"></span></div>
+        <div class="prog-bar"><i id="pBar" style="width:0"></i></div>
+        <small id="pTxt"></small>
+      </div>
       <div class="stats">
-        <div class="stat"><small>응답</small><b id="sTotal">0</b></div>
         <div class="stat"><small>참여 가능</small><b id="sCan">0</b></div>
         <div class="stat cant"><small>참여 어려움</small><b id="sCant">0</b></div>
+        <div class="stat no"><small>미응답</small><b id="sNo">0</b></div>
       </div>
+    </section>
+
+    <section id="missSec">
+      <div class="sec-h"><h2 id="missH">미응답 학생</h2><button type="button" class="btn-s" id="copyMiss">미응답 명단 복사</button></div>
+      <div class="miss" id="miss"></div>
     </section>
 
     <section>
@@ -151,7 +183,7 @@ button.cd[aria-pressed=true] span{color:#fff}
 const API = 'https://script.google.com/macros/s/AKfycbxCiqprCkBVQE2Lh10c_Tbw9z8HtGPkiIS64r_qcG8yA-13tapuJoMbcGZnGloeJ5tm/exec';
 const $ = s => document.querySelector(s);
 const esc = t => String(t==null?'':t).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let KEY = '', DATA = null, pickDay = null;
+let KEY = '', DATA = null, pickDay = null, MISS = [];
 try{ KEY = sessionStorage.getItem('svKey') || ''; }catch(_){}
 
 async function load(){
@@ -163,8 +195,32 @@ async function load(){
 }
 function label(id){ const d = DATA.dates.find(x=>x.id===id); return d ? d.label : id; }
 function render(){
-  const L = DATA.list, D = DATA.dates;
-  $('#sTotal').innerHTML = `${L.length}<i>명</i>`;
+  const L = DATA.list, D = DATA.dates, R = DATA.roster || [];
+  const nm = t => String(t||'').replace(/\s+/g,'');
+  const got = new Set(L.map(x=>nm(x.name)));
+  const inR = new Set(R.map(r=>nm(r.name)));
+  const miss = R.filter(r=>!got.has(nm(r.name)));
+  const done = R.length - miss.length, extra = L.filter(x=>!inR.has(nm(x.name))).length;
+  if (R.length){
+    const pct = Math.round(done / R.length * 100);
+    $('#pNum').innerHTML = `${done}<em> / ${R.length}</em><i>명 응답</i>`;
+    $('#pRate').textContent = `응답률 ${pct}%`;
+    $('#pBar').style.width = pct + '%';
+    $('#pTxt').innerHTML = `<span class="u">전체 대상 ${R.length}명 중</span> <span class="u">응답 ${done}명 · 미응답 <b>${miss.length}명</b></span>${extra?` <span class="u">· 명단 외 응답 ${extra}명</span>`:''}`;
+  } else {
+    $('#pNum').innerHTML = `${L.length}<i>명 응답</i>`; $('#pRate').textContent = ''; $('#pBar').style.width = '0';
+    $('#pTxt').textContent = '대상자 명단이 없어 응답률을 계산하지 못했습니다. 응답 시트 「대상자」 탭에 명단을 넣어 주세요.';
+  }
+  $('#sNo').innerHTML = R.length ? `${miss.length}<i>명</i>` : '–';
+  $('#missSec').style.display = R.length ? '' : 'none';
+  $('#missH').textContent = `미응답 학생 ${miss.length}명`;
+  $('#copyMiss').style.display = miss.length ? '' : 'none';
+  const ord = g => ['초','중','고'].indexOf(String(g).charAt(0))*10 + (+String(g).slice(1)||0);
+  MISS = miss.slice().sort((a,b)=>(+a.round||9)-(+b.round||9) || ord(a.grade)-ord(b.grade) || a.name.localeCompare(b.name,'ko'));
+  const tl = t => t ? `<a href="tel:${esc(t)}">${esc(t)}</a>` : '–';
+  $('#miss').innerHTML = MISS.length ? MISS.map(r=>`<div class="mi"><b>${esc(r.name)}<small>${[r.grade, r.round?r.round+'회차':''].filter(Boolean).map(esc).join(' · ')}</small></b>
+    <span class="tel"><span class="u">보호자 ${tl(r.pphone)}</span> · <span class="u">학생 ${tl(r.phone)}</span></span></div>`).join('')
+    : '<div class="allok">대상 학생 모두 응답했습니다.</div>';
   $('#sCan').innerHTML = `${L.filter(x=>!x.cant).length}<i>명</i>`;
   $('#sCant').innerHTML = `${L.filter(x=>x.cant).length}<i>명</i>`;
   const cnt = id => L.filter(x=>x.dates.includes(id)).length;
@@ -192,7 +248,7 @@ function render(){
   if (pickDay) $('#chipTxt').textContent = `${label(pickDay)} 가능 ${rows.length}명`;
   const tel = t => t ? `<a href="tel:${esc(t)}">${esc(t)}</a>` : '–';
   $('#list').innerHTML = rows.length ? rows.map(x=>`<div class="card ${x.cant?'cant':''}">
-    <div class="c-h"><b>${esc(x.name)}<small>${esc(x.birth)}년생</small></b><time>${esc(x.at)}${+x.edits?` · 수정 ${esc(x.edits)}회`:''}</time></div>
+    <div class="c-h"><b>${esc(x.name)}<small>${esc(x.birth)}년생</small>${R.length && !inR.has(nm(x.name)) ? '<span class="tag-x">명단 외</span>' : ''}</b><time>${esc(x.at)}${+x.edits?` · 수정 ${esc(x.edits)}회`:''}</time></div>
     <div class="c-tel"><span class="u">보호자 ${tel(x.pphone)}</span> · <span class="u">학생 ${tel(x.phone)}</span></div>
     <div class="dts">${x.cant ? '<span class="dt no">참여 가능한 일정 없음</span>'
       : x.dates.map(id=>{ const d=D.find(v=>v.id===id); return `<span class="dt r${d?d.round:1}">${esc(label(id))}</span>`; }).join('')}</div>
@@ -215,6 +271,13 @@ $('#reload').addEventListener('click', async ()=>{ const b=$('#reload'); b.disab
 $('#cal').addEventListener('click', e=>{ const b=e.target.closest('button.cd'); if(!b) return; pickDay = pickDay===b.dataset.id ? null : b.dataset.id; render(); });
 $('#chipX').addEventListener('click', ()=>{ pickDay=null; render(); });
 $('#q').addEventListener('input', ()=>render());
+$('#copyMiss').addEventListener('click', async ()=>{
+  const t = MISS.map(r=>[r.name, r.grade, r.pphone, r.phone].filter(Boolean).join('\t')).join('\n');
+  const b = $('#copyMiss');
+  try{ await navigator.clipboard.writeText(t); b.textContent = '복사했습니다'; }
+  catch(_){ const a=document.createElement('textarea'); a.value=t; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); b.textContent = '복사했습니다'; }
+  setTimeout(()=>{ b.textContent = '미응답 명단 복사'; }, 1500);
+});
 if (KEY) enter();
 </script>
 </body>
