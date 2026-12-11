@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>무용 추가 멘토링 수요조사 · 응답 현황</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+@font-face{font-family:'Paperlogy';src:url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-4Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Paperlogy';src:url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-6SemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Paperlogy';src:url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-8ExtraBold.woff2') format('woff2');font-weight:800;font-display:swap}
+
+:root{
+  --teal:#176C86; --teal-deep:#1C6077; --teal-ink:#0F4252;
+  --ivory:#FAF9F5; --paper:#FFFFFF; --ink:#212326; --muted:#5F6368;
+  --coral:#E84958; --apricot:#FFB098; --apricot-soft:#FFE9E0;
+  --line:rgba(33,35,38,.12); --line-strong:rgba(33,35,38,.22);
+  --teal-soft:#E6F0F3;
+  --radius:14px;
+  --head:'Paperlogy','Pretendard Variable',Pretendard,sans-serif;
+  --body:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65;word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--teal)}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--head);margin:0;line-height:1.25;letter-spacing:-.01em}
+
+
+.u{display:inline-block}
+.top{background:var(--teal-deep);color:#fff;padding:28px 0 24px}
+.top .eyebrow{font-family:var(--head);font-weight:600;font-size:12.5px;letter-spacing:.14em;color:var(--apricot)}
+.top h1{font-size:clamp(24px,6vw,32px);font-weight:800;margin:8px 0 6px}
+.top p{margin:0;color:rgba(255,255,255,.8);font-size:14px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.btn{text-decoration:none;font:inherit;font-weight:700;font-size:14.5px;border:0;border-radius:10px;padding:10px 14px;cursor:pointer;white-space:nowrap}
+.btn-w{background:#fff;color:var(--teal-ink)}
+.btn-o{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5)}
+.btn-coral{background:var(--coral);color:#fff}
+main{padding:22px 0 60px}
+section{margin-bottom:26px}
+h2{font-size:19px;font-weight:800;margin:0 0 12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:14px 12px}
+.stat small{display:block;font-size:13px;color:var(--muted);font-weight:700}
+.stat b{font-family:var(--head);font-weight:800;font-size:28px}
+.stat b i{font-style:normal;font-size:15px;margin-left:2px;color:var(--muted)}
+.stat.cant b{color:var(--coral)}
+.r1{--rc:#176C86;--rc-soft:#E3EFF3}.r2{--rc:#C25E1F;--rc-soft:#FBEADF}.r3{--rc:#6A4C9C;--rc-soft:#EEE8F6}
+.cal{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:14px 12px 12px}
+.cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cw{text-align:center;font-size:12.5px;font-weight:700;color:var(--muted);padding:0 0 4px}
+.cw.sun{color:#C8283A}.cw.sat{color:#2D5DA8}
+.cd{min-height:56px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.cd span{font-weight:600;font-size:14px;line-height:1.1}
+.cd.sun span{color:#C8283A}.cd.sat span{color:#2D5DA8}
+.cd.off{opacity:.35}
+button.cd{font:inherit;border:1.5px solid var(--rc);background:var(--rc-soft);cursor:pointer;color:var(--rc);padding:4px 0}
+button.cd span{color:var(--rc);font-weight:800}
+button.cd b{font-family:var(--head);font-weight:800;font-size:19px;line-height:1.1;margin-top:2px}
+button.cd small{font-size:10px;font-weight:700}
+button.cd[aria-pressed=true]{background:var(--rc);color:#fff}
+button.cd[aria-pressed=true] span{color:#fff}
+.hint{font-size:13.5px;color:var(--muted);margin:10px 2px 0}
+.rounds{display:grid;gap:6px;margin-top:12px}
+.rd{display:flex;gap:10px;align-items:baseline;font-size:14.5px}
+.rd b{color:var(--rc);font-weight:800;min-width:30px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.tools input{font:inherit;font-size:15px;border:1.5px solid var(--line-strong);border-radius:10px;padding:9px 12px;flex:1;min-width:160px;background:#fff}
+.chip-f{display:none;align-items:center;gap:6px;background:var(--ink);color:#fff;border-radius:999px;padding:6px 8px 6px 12px;font-size:13.5px;font-weight:700}
+.chip-f button{background:rgba(255,255,255,.2);border:0;color:#fff;border-radius:999px;width:22px;height:22px;cursor:pointer;font:inherit}
+.list{display:grid;gap:8px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.card.cant{background:#FFF6F6}
+.c-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.c-h b{font-size:17px;font-weight:800}
+.c-h b small{font-weight:600;color:var(--muted);font-size:13.5px;margin-left:6px}
+.c-h time{font-size:12.5px;color:var(--muted)}
+.c-tel{font-size:14px;color:var(--muted);margin:4px 0 8px}
+.c-tel a{color:var(--teal);font-weight:600;text-decoration:none}
+.dts{display:flex;flex-wrap:wrap;gap:4px}
+.dt{border-radius:6px;padding:2px 8px;font-size:13px;font-weight:700;background:var(--rc-soft);color:var(--rc)}
+.dt.no{background:#FDECEE;color:#B3261E}
+.memo{margin-top:8px;font-size:14px;background:var(--ivory);border-radius:8px;padding:8px 10px}
+.empty{text-align:center;color:var(--muted);padding:30px 0}
+.gate{max-width:360px;margin:60px auto;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px;text-align:center}
+.gate h2{margin-bottom:6px}
+.gate p{color:var(--muted);font-size:14px;margin:0 0 16px}
+.gate input{font:inherit;font-size:17px;width:100%;border:1.5px solid var(--line-strong);border-radius:10px;padding:12px 14px;text-align:center;margin-bottom:10px}
+.gate .btn{width:100%;padding:13px}
+.err{color:var(--coral);font-size:14px;min-height:20px;margin-top:8px}
+#app{display:none}
+@media (max-width:420px){.wrap{padding:0 16px}.stat b{font-size:24px}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="eyebrow">K예술영재 · 무용분야</div>
+    <h1><span class="u">심화 멘토링(추가) 수요조사</span> <span class="u">응답 현황</span></h1>
+    <p id="updated"><span class="u">응답기한 12. 14.(월) 오전 10시</span></p>
+    <div class="bar" id="bar" style="display:none">
+      <button class="btn btn-w" type="button" id="reload">새로고침</button>
+      <a class="btn btn-o" href="https://docs.google.com/spreadsheets/d/1KH4x1L6HZI5bnXzM705U6cEcroMsJGTSACytIrKGTsE/edit" target="_blank" rel="noopener">응답 시트 열기</a>
+      <a class="btn btn-o" href="./survey.html" target="_blank" rel="noopener">설문 페이지</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <form class="gate" id="gate">
+    <h2>관리 코드 입력</h2>
+    <p><span class="u">응답에 연락처가 들어 있어</span> <span class="u">관리 코드를 입력해야 볼 수 있습니다.</span></p>
+    <input type="password" id="key" autocomplete="off" placeholder="관리 코드">
+    <button class="btn btn-coral" type="submit">확인</button>
+    <div class="err" id="gateErr"></div>
+  </form>
+
+  <main id="app">
+    <section>
+      <div class="stats">
+        <div class="stat"><small>응답</small><b id="sTotal">0</b></div>
+        <div class="stat"><small>참여 가능</small><b id="sCan">0</b></div>
+        <div class="stat cant"><small>참여 어려움</small><b id="sCant">0</b></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>날짜별 참여 가능 인원</h2>
+      <div class="cal"><div class="cal-g" id="cal"></div>
+        <div class="rounds" id="rounds"></div>
+      </div>
+      <p class="hint"><span class="u">날짜를 누르면</span> <span class="u">그날 가능한 학생만 아래 목록에 보입니다.</span></p>
+    </section>
+
+    <section>
+      <h2>응답 목록</h2>
+      <div class="tools">
+        <input type="search" id="q" placeholder="이름·연락처 검색">
+        <span class="chip-f" id="chip"><span id="chipTxt"></span><button type="button" id="chipX" aria-label="날짜 선택 해제">×</button></span>
+      </div>
+      <div class="list" id="list"></div>
+    </section>
+  </main>
+</div>
+
+<script>
+const API = 'https://script.google.com/macros/s/AKfycbxCiqprCkBVQE2Lh10c_Tbw9z8HtGPkiIS64r_qcG8yA-13tapuJoMbcGZnGloeJ5tm/exec';
+const $ = s => document.querySelector(s);
+const esc = t => String(t==null?'':t).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let KEY = '', DATA = null, pickDay = null;
+try{ KEY = sessionStorage.getItem('svKey') || ''; }catch(_){}
+
+async function load(){
+  const r = await fetch(`${API}?action=list&key=${encodeURIComponent(KEY)}&t=${Date.now()}`);
+  const j = await r.json();
+  if (!j.ok) throw new Error(j.error || '불러오지 못했습니다.');
+  DATA = j; render();
+  $('#updated').innerHTML = `<span class="u">응답기한 12. 14.(월) 오전 10시</span> · <span class="u">${esc(j.now)} 기준</span>`;
+}
+function label(id){ const d = DATA.dates.find(x=>x.id===id); return d ? d.label : id; }
+function render(){
+  const L = DATA.list, D = DATA.dates;
+  $('#sTotal').innerHTML = `${L.length}<i>명</i>`;
+  $('#sCan').innerHTML = `${L.filter(x=>!x.cant).length}<i>명</i>`;
+  $('#sCant').innerHTML = `${L.filter(x=>x.cant).length}<i>명</i>`;
+  const cnt = id => L.filter(x=>x.dates.includes(id)).length;
+  // 달력
+  const byDay = {}; D.forEach(d=>{ byDay[+d.id.slice(2)] = d; });
+  const first = new Date(2027,0,1).getDay();
+  let h = ['일','월','화','수','목','금','토'].map((w,i)=>`<div class="cw ${i===0?'sun':i===6?'sat':''}">${w}</div>`).join('');
+  for (let i=0;i<first;i++) h += '<div class="cd"></div>';
+  for (let d=1; d<=31; d++){
+    const dow=(first+d-1)%7, wk=dow===0?'sun':dow===6?'sat':'', x=byDay[d];
+    h += x ? `<button type="button" class="cd r${x.round}" data-id="${x.id}" aria-pressed="${pickDay===x.id}" aria-label="${esc(x.label)} ${cnt(x.id)}명"><span>${d}</span><b>${cnt(x.id)}</b><small>명</small></button>`
+           : `<div class="cd off ${wk}"><span>${d}</span></div>`;
+  }
+  $('#cal').innerHTML = h;
+  $('#rounds').innerHTML = [1,2,3].map(n=>{
+    const ds = D.filter(d=>d.round===n), all = L.filter(x=>ds.every(d=>x.dates.includes(d.id))).length;
+    return `<div class="rd r${n}"><b>${n}차</b><span>${ds.map(d=>`<span class="u">${esc(d.label)} ${cnt(d.id)}명</span>`).join(' · ')} <span class="u">· 전 일정 가능 <b style="min-width:0">${all}명</b></span></span></div>`;
+  }).join('');
+  // 목록
+  const q = ($('#q').value||'').replace(/\s+/g,'').toLowerCase();
+  let rows = L.slice().sort((a,b)=>String(b.at).localeCompare(String(a.at)));
+  if (pickDay) rows = rows.filter(x=>x.dates.includes(pickDay));
+  if (q) rows = rows.filter(x=>(x.name+x.phone+x.pphone).replace(/[\s-]/g,'').toLowerCase().includes(q.replace(/-/g,'')));
+  $('#chip').style.display = pickDay ? 'inline-flex' : 'none';
+  if (pickDay) $('#chipTxt').textContent = `${label(pickDay)} 가능 ${rows.length}명`;
+  const tel = t => t ? `<a href="tel:${esc(t)}">${esc(t)}</a>` : '–';
+  $('#list').innerHTML = rows.length ? rows.map(x=>`<div class="card ${x.cant?'cant':''}">
+    <div class="c-h"><b>${esc(x.name)}<small>${esc(x.birth)}년생</small></b><time>${esc(x.at)}${+x.edits?` · 수정 ${esc(x.edits)}회`:''}</time></div>
+    <div class="c-tel"><span class="u">보호자 ${tel(x.pphone)}</span> · <span class="u">학생 ${tel(x.phone)}</span></div>
+    <div class="dts">${x.cant ? '<span class="dt no">참여 가능한 일정 없음</span>'
+      : x.dates.map(id=>{ const d=D.find(v=>v.id===id); return `<span class="dt r${d?d.round:1}">${esc(label(id))}</span>`; }).join('')}</div>
+    ${x.memo ? `<div class="memo">${esc(x.memo)}</div>` : ''}
+  </div>`).join('') : `<div class="empty">${L.length ? '조건에 맞는 응답이 없습니다.' : '아직 응답이 없습니다.'}</div>`;
+}
+async function enter(){
+  $('#gateErr').textContent = '';
+  try{
+    await load();
+    try{ sessionStorage.setItem('svKey', KEY); }catch(_){}
+    $('#gate').style.display='none'; $('#app').style.display='block'; $('#bar').style.display='flex';
+  }catch(e){
+    $('#gateErr').textContent = e.message; KEY = '';
+    try{ sessionStorage.removeItem('svKey'); }catch(_){}
+  }
+}
+$('#gate').addEventListener('submit', e=>{ e.preventDefault(); KEY = $('#key').value.trim(); enter(); });
+$('#reload').addEventListener('click', async ()=>{ const b=$('#reload'); b.disabled=true; b.textContent='불러오는 중…'; try{ await load(); }catch(e){ alert(e.message); } b.disabled=false; b.textContent='새로고침'; });
+$('#cal').addEventListener('click', e=>{ const b=e.target.closest('button.cd'); if(!b) return; pickDay = pickDay===b.dataset.id ? null : b.dataset.id; render(); });
+$('#chipX').addEventListener('click', ()=>{ pickDay=null; render(); });
+$('#q').addEventListener('input', ()=>render());
+if (KEY) enter();
+</script>
+</body>
+</html>
