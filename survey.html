@@ -190,8 +190,8 @@ footer b{color:var(--ink)}
 <nav class="stepbar" aria-label="진행 단계">
   <div class="wrap">
     <button class="st" type="button" data-go="1"><b>01</b>교육 안내</button>
-    <button class="st" type="button" data-go="2"><b>02</b>일정 선택</button>
-    <button class="st" type="button" data-go="3"><b>03</b>정보 입력</button>
+    <button class="st" type="button" data-go="2"><b>02</b>정보 입력</button>
+    <button class="st" type="button" data-go="3"><b>03</b>일정 선택</button>
   </div>
 </nav>
 
@@ -224,25 +224,10 @@ footer b{color:var(--ink)}
     </div>
   </section>
 
-  <!-- 02 일정 선택 -->
+  <!-- 02 정보 입력 -->
   <section class="step" data-step="2">
-    <div class="sec-head"><span class="num">02</span><h2>일정 선택</h2></div>
-    <p class="step-lead"><b>실제 참여 가능한 날짜</b>를 모두 눌러 주세요.<br>차수 전체가 가능하면 「모두 가능」을 누르면 됩니다.</p>
-    <div class="preview" id="previewNote">미리보기 모드입니다. 응답 저장 주소(SCRIPT_URL)가 아직 설정되지 않아 제출해도 저장되지 않습니다.</div>
-    <div class="closed-note" id="closedNote">응답기한(12/14(월) 오전 10시)이 지났습니다. 늦게 제출한 응답도 접수되지만, 일정 조율에 반영되지 않을 수 있습니다.</div>
-    <div class="field" id="f-dates" style="margin-bottom:0">
-      <div class="pick" id="pick"></div>
-      <div class="picked" id="pickedTxt">선택한 날짜가 없습니다.</div>
-      <label class="cant"><input type="checkbox" id="cant">
-        <span>참여 가능한 일정이 없습니다<small>위 날짜 중 어느 날도 참여하기 어려운 경우에만 선택해 주세요.</small></span></label>
-      <div class="err">참여 가능한 날짜를 하나 이상 고르거나, 「참여 가능한 일정이 없습니다」를 선택해 주세요.</div>
-    </div>
-  </section>
-
-  <!-- 03 정보 입력 -->
-  <section class="step" data-step="3">
-    <div class="sec-head"><span class="num">03</span><h2>정보 입력</h2></div>
-    <p class="step-lead" id="pickedSum"></p>
+    <div class="sec-head"><span class="num">02</span><h2>정보 입력</h2></div>
+    <p class="step-lead">학생 정보를 먼저 입력해 주세요.</p>
     <div class="form">
         <div class="field" id="f-name">
           <label for="name">학생 이름<span class="req">*</span></label>
@@ -290,6 +275,21 @@ footer b{color:var(--ink)}
         <p class="hint" style="text-align:center">이미 응답했더라도 같은 이름·출생연도로 다시 제출하면 마지막 응답으로 바뀝니다.</p>
     </div>
   </section>
+  <!-- 03 일정 선택 -->
+  <section class="step" data-step="3">
+    <div class="sec-head"><span class="num">03</span><h2>일정 선택</h2></div>
+    <p class="step-lead"><b>실제 참여 가능한 날짜</b>를 모두 눌러 주세요.<br>차수 전체가 가능하면 「모두 가능」을 누르면 됩니다.</p>
+    <div class="preview" id="previewNote">미리보기 모드입니다. 응답 저장 주소(SCRIPT_URL)가 아직 설정되지 않아 제출해도 저장되지 않습니다.</div>
+    <div class="closed-note" id="closedNote">응답기한(12/14(월) 오전 10시)이 지났습니다. 늦게 제출한 응답도 접수되지만, 일정 조율에 반영되지 않을 수 있습니다.</div>
+    <div class="field" id="f-dates" style="margin-bottom:0">
+      <div class="pick" id="pick"></div>
+      <div class="picked" id="pickedTxt">선택한 날짜가 없습니다.</div>
+      <label class="cant"><input type="checkbox" id="cant">
+        <span>참여 가능한 일정이 없습니다<small>위 날짜 중 어느 날도 참여하기 어려운 경우에만 선택해 주세요.</small></span></label>
+      <div class="err">참여 가능한 날짜를 하나 이상 고르거나, 「참여 가능한 일정이 없습니다」를 선택해 주세요.</div>
+    </div>
+  </section>
+
  </form>
 
   <section class="done" id="done" aria-live="polite">
@@ -397,8 +397,8 @@ const PHONE = /^01[016789]-?\d{3,4}-?\d{4}$/;
 function validate(n){
   let first = null;
   const bad = id => { $('#'+id).classList.add('invalid'); first = first || $('#'+id); };
-  if (n===2 && !$('#cant').checked && !boxes().some(b=>b.checked)) bad('f-dates');
-  if (n===3){
+  if (n===3 && !$('#cant').checked && !boxes().some(b=>b.checked)) bad('f-dates');
+  if (n===2){
     if (norm($('#name').value).length < 2) bad('f-name');
     const by = +$('#birth').value; if (!by || by<2005 || by>2020) bad('f-birth');
     if ($('#phone').value && !PHONE.test($('#phone').value)) bad('f-phone');
@@ -460,12 +460,12 @@ function showDone(p, res){
 }
 $('#againBtn').addEventListener('click',()=>{
   $('#done').style.display='none'; $('#surveyForm').style.display='block';
-  document.body.classList.remove('is-done'); $('.stepbar').style.display=''; setStep(2);
+  document.body.classList.remove('is-done'); $('.stepbar').style.display=''; setStep(3);
 });
 
 /* ── 단계 이동 ── */
 let step = 1;
-const LABEL = {1:'다음 · 일정 선택', 2:'다음 · 정보 입력', 3:'응답 제출하기'};
+const LABEL = {1:'다음 · 정보 입력', 2:'다음 · 일정 선택', 3:'응답 제출하기'};
 function setStep(n, keepScroll){
   step = Math.min(3, Math.max(1, n));
   document.body.dataset.step = step;
@@ -473,7 +473,6 @@ function setStep(n, keepScroll){
   document.querySelectorAll('.st').forEach(el=>{ const g=+el.dataset.go; el.classList.toggle('on', g===step); el.classList.toggle('past', g<step); el.setAttribute('aria-current', g===step?'step':'false'); });
   $('#prevBtn').hidden = step===1;
   $('#nextBtn').textContent = LABEL[step];
-  if (step===3) $('#pickedSum').innerHTML = pickedText() + ' <a href="#" id="editDates">고치기</a>';
   if (!keepScroll) window.scrollTo(0,0);
   if (location.hash !== '#step'+step) history.replaceState(null,'','#step'+step);
 }
