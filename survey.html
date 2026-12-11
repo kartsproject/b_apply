@@ -48,6 +48,8 @@ section{padding:44px 0 8px}
 .sec-head .num{font-family:var(--head);font-weight:800;color:var(--coral);font-size:15px}
 .sec-head h2{font-weight:800;font-size:26px}
 .greet{font-size:16.5px;margin:0 0 22px}
+.u{display:inline-block}
+.greet,.notes li,.step-lead,.hint,.consent td,.cant small{text-wrap:pretty}
 .greet strong{background:linear-gradient(transparent 60%,var(--apricot-soft) 60%)}
 .facts{display:grid;grid-template-columns:1fr;gap:10px;margin:0 0 26px;padding:0}
 .facts div{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:baseline}
@@ -201,10 +203,8 @@ footer b{color:var(--ink)}
   <!-- 01 교육 안내 -->
   <section class="step" data-step="1">
     <div class="sec-head"><span class="num">01</span><h2>교육 안내</h2></div>
-    <p class="greet">2027년 1월 K예술영재 <strong>겨울캠프 및 공연 준비</strong>를 위해<br>
-      무용분야 <strong>클라스 및 레퍼토리 과정</strong>을 추가 개설하고자 합니다.</p>
-    <p class="greet" style="margin-top:-10px">원활한 일정 조율을 위해 아래 교육 장소와 일정을 확인하신 후,<br>
-      <strong>실제 참여 가능한 모든 일정에 체크</strong>하여 주시기 바랍니다.</p>
+    <p class="greet"><span class="u">2027년 1월 K예술영재</span> <span class="u"><strong>겨울캠프 및 공연 준비</strong>를 위해</span> <span class="u">무용분야 <strong>클라스 및 레퍼토리 과정</strong>을</span> <span class="u">추가 개설하고자 합니다.</span></p>
+    <p class="greet" style="margin-top:-10px"><span class="u">원활한 일정 조율을 위해</span> <span class="u">아래 교육 장소와 일정을 확인하신 후,</span> <span class="u"><strong>실제 참여 가능한 모든 일정에 체크</strong>하여</span> <span class="u">주시기 바랍니다.</span></p>
 
     <dl class="facts">
       <div><dt>내용</dt><dd>1월 공연 연계 작품 연습</dd></div>
@@ -218,11 +218,11 @@ footer b{color:var(--ink)}
     <div class="notes">
       <h3>기타사항</h3>
       <ul>
-        <li><b>응답기한:</b> 12월 11일(금) ~ 14일(월) 오전 10시까지</li>
-        <li>숙식은 제공되지 않으며, 간식은 개별 준비해 주시기 바랍니다.</li>
-        <li><b>실제 참여 가능한 일정</b>에 한하여 선택해 주시기 바랍니다.</li>
-        <li>본 수요조사는 추가 멘토링 일정 조율을 위한 것으로, 미참여에 따른 별도 불이익은 없습니다.
-          <b>다만, 공연과 연계된 과정인 만큼 원활한 공연 준비를 위해 가급적 참여할 수 있도록 협조 부탁드립니다.</b></li>
+        <li><span class="u"><b>응답기한:</b></span> <span class="u">12월 11일(금) ~ 14일(월) 오전 10시까지</span></li>
+        <li><span class="u">숙식은 제공되지 않으며,</span> <span class="u">간식은 개별 준비해 주시기 바랍니다.</span></li>
+        <li><span class="u"><b>실제 참여 가능한 일정</b>에 한하여</span> <span class="u">선택해 주시기 바랍니다.</span></li>
+        <li><span class="u">본 수요조사는</span> <span class="u">추가 멘토링 일정 조율을 위한 것으로,</span> <span class="u">미참여에 따른 별도 불이익은 없습니다.</span>
+          <b><span class="u">다만, 공연과 연계된 과정인 만큼</span> <span class="u">원활한 공연 준비를 위해</span> <span class="u">가급적 참여할 수 있도록</span> <span class="u">협조 부탁드립니다.</span></b></li>
       </ul>
     </div>
   </section>
@@ -267,15 +267,15 @@ footer b{color:var(--ink)}
           <div class="consent">
             <b style="color:var(--ink)">개인정보 수집·이용 안내</b>
             <table>
-              <tr><th>수집 항목</th><td>학생 이름, 출생연도, 학생·보호자 연락처, 참여 가능 일정</td></tr>
-              <tr><th>이용 목적</th><td>추가 멘토링 일정 조율 및 확정 일정 안내</td></tr>
-              <tr><th>보유 기간</th><td>추가 멘토링 운영 종료 시까지 보관 후 파기</td></tr>
+              <tr><th>수집 항목</th><td><span class="u">학생 이름, 출생연도,</span> <span class="u">학생·보호자 연락처,</span> <span class="u">참여 가능 일정</span></td></tr>
+              <tr><th>이용 목적</th><td><span class="u">추가 멘토링 일정 조율 및</span> <span class="u">확정 일정 안내</span></td></tr>
+              <tr><th>보유 기간</th><td><span class="u">추가 멘토링 운영 종료 시까지</span> <span class="u">보관 후 파기</span></td></tr>
             </table>
             <label class="chk"><input type="checkbox" id="consent"> 위 내용에 동의합니다. (학생 및 보호자)</label>
           </div>
           <div class="err">개인정보 수집·이용에 동의해 주세요.</div>
         </div>
-        <p class="hint" style="text-align:center">이미 응답했더라도 같은 이름·출생연도로 다시 제출하면 마지막 응답으로 바뀝니다.</p>
+        <p class="hint" style="text-align:center"><span class="u">이미 응답했더라도</span> <span class="u">같은 이름·출생연도로 다시 제출하면</span> <span class="u">마지막 응답으로 바뀝니다.</span></p>
     </div>
   </section>
   <!-- 03 일정 선택 -->
@@ -283,12 +283,12 @@ footer b{color:var(--ink)}
     <div class="sec-head"><span class="num">03</span><h2>일정 선택</h2></div>
     <p class="step-lead"><b>실제 참여 가능한 날짜</b>를 모두 눌러 주세요.<br>차수 전체가 가능하면 「모두 가능」을 누르면 됩니다.</p>
     <div class="preview" id="previewNote">미리보기 모드입니다. 응답 저장 주소(SCRIPT_URL)가 아직 설정되지 않아 제출해도 저장되지 않습니다.</div>
-    <div class="closed-note" id="closedNote">응답기한(12/14(월) 오전 10시)이 지났습니다. 늦게 제출한 응답도 접수되지만, 일정 조율에 반영되지 않을 수 있습니다.</div>
+    <div class="closed-note" id="closedNote"><span class="u">응답기한(12/14(월) 오전 10시)이 지났습니다.</span> <span class="u">늦게 제출한 응답도 접수되지만,</span> <span class="u">일정 조율에 반영되지 않을 수 있습니다.</span></div>
     <div class="field" id="f-dates" style="margin-bottom:0">
       <div class="pick" id="pick"></div>
       <div class="picked" id="pickedTxt">선택한 날짜가 없습니다.</div>
       <label class="cant"><input type="checkbox" id="cant">
-        <span>참여 가능한 일정이 없습니다<small>위 날짜 중 어느 날도 참여하기 어려운 경우에만 선택해 주세요.</small></span></label>
+        <span>참여 가능한 일정이 없습니다<small><span class="u">위 날짜 중 어느 날도</span> <span class="u">참여하기 어려운 경우에만 선택해 주세요.</span></small></span></label>
       <div class="err">참여 가능한 날짜를 하나 이상 고르거나, 「참여 가능한 일정이 없습니다」를 선택해 주세요.</div>
     </div>
   </section>
@@ -299,7 +299,7 @@ footer b{color:var(--ink)}
     <div class="form">
       <div class="mark"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
       <h3>응답이 접수되었습니다</h3>
-      <p id="doneMsg">확정된 일정은 입력하신 연락처로 안내드리겠습니다.</p>
+      <p id="doneMsg"><span class="u">확정된 일정은</span> <span class="u">입력하신 연락처로 안내드리겠습니다.</span></p>
       <dl class="sum" id="doneSum"></dl>
       <div><button type="button" class="link-btn" id="againBtn">응답 수정하기</button></div>
     </div>
@@ -456,7 +456,7 @@ function showDone(p, res){
   if (res.updated) sum += `<dt>처리</dt><dd>기존 응답 변경</dd>`;
   if (res.preview) sum += `<dt>참고</dt><dd>미리보기(저장 안 됨)</dd>`;
   $('#doneSum').innerHTML = sum;
-  $('#doneMsg').textContent = p.cant ? '응답해 주셔서 감사합니다.' : '확정된 일정은 입력하신 연락처로 안내드리겠습니다.';
+  $('#doneMsg').innerHTML = p.cant ? '응답해 주셔서 감사합니다.' : '<span class="u">확정된 일정은</span> <span class="u">입력하신 연락처로 안내드리겠습니다.</span>';
   $('#surveyForm').style.display='none'; $('#done').style.display='block';
   document.body.classList.add('is-done'); $('#cta').classList.add('hide'); $('.stepbar').style.display='none';
   window.scrollTo(0,0);
